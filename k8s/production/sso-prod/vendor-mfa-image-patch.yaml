@@ -1,0 +1,11 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sso-prod
+  namespace: production
+spec:
+  template:
+    spec:
+      containers:
+        - name: app-template-app
+          image: northamerica-northeast2-docker.pkg.dev/my-newsproject-28064/ovbiedo-new/sso-api:vendor-mfa-hotfix-20260429
