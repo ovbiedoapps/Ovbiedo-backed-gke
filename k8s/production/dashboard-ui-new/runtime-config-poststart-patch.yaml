@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard-ui-new
+  namespace: production
+spec:
+  template:
+    spec:
+      containers:
+        - name: app-template-app
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - |
+                    set -eu
+                    if ! grep -q '/runtime-config.js' /usr/share/nginx/html/index.html; then
+                      sed -i 's#<script defer="defer" src="/static/js/main#<script src="/runtime-config.js"></script><script defer="defer" src="/static/js/main#' /usr/share/nginx/html/index.html
+                    fi
+                    sed -i \
+                      's#http://localhost:8080#https://edge-api.ovbiedoapp.ca#g; s#http://127.0.0.1:9080#https://edge-api.ovbiedoapp.ca#g' \
+                      /usr/share/nginx/html/static/js/main.*.js
